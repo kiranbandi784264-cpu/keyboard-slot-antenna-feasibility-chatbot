@@ -8,54 +8,62 @@ HTML_PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
 <title>Keyboard Slot Antenna Feasibility Chatbot</title>
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: system-ui, -apple-system, sans-serif;
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
     background: #0f172a; color: #e2e8f0;
-    display: flex; justify-content: center; height: 100vh;
+    display: flex; justify-content: center;
   }
   .app {
     width: 100%; max-width: 720px; display: flex; flex-direction: column;
-    height: 100vh; background: #1e293b; border-left: 1px solid #334155; border-right: 1px solid #334155;
+    height: 100dvh; overflow: hidden; background: #1e293b;
+    border-left: 1px solid #334155; border-right: 1px solid #334155;
   }
   header {
-    padding: 14px 18px; border-bottom: 1px solid #334155;
-    display: flex; justify-content: space-between; align-items: center;
+    flex-shrink: 0;
+    padding: 10px 14px; border-bottom: 1px solid #334155;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
     background: #0f172a;
   }
-  header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  header h1 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.2; }
   header button {
+    flex-shrink: 0;
     background: #334155; color: #e2e8f0; border: none; border-radius: 6px;
-    padding: 6px 12px; cursor: pointer; font-size: 13px;
+    padding: 6px 10px; cursor: pointer; font-size: 12px;
   }
   header button:hover { background: #475569; }
   #chat {
-    flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 10px;
   }
   .msg {
-    max-width: 82%; padding: 10px 14px; border-radius: 12px; line-height: 1.45;
-    font-size: 14px; white-space: pre-wrap;
+    max-width: 86%; padding: 9px 12px; border-radius: 12px; line-height: 1.4;
+    font-size: 14px; white-space: pre-wrap; word-break: break-word;
   }
   .bot { align-self: flex-start; background: #334155; color: #f8fafc; border-bottom-left-radius: 4px; }
   .user { align-self: flex-end; background: #2563eb; color: #ffffff; border-bottom-right-radius: 4px; }
   form {
-    display: flex; gap: 8px; padding: 14px 18px; border-top: 1px solid #334155; background: #0f172a;
+    flex-shrink: 0;
+    display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #334155; background: #0f172a;
   }
   input {
-    flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid #475569;
-    background: #1e293b; color: #f8fafc; font-size: 14px; outline: none;
+    flex: 1; min-width: 0; padding: 9px 12px; border-radius: 8px; border: 1px solid #475569;
+    background: #1e293b; color: #f8fafc; font-size: 16px; outline: none;
   }
   input:focus { border-color: #3b82f6; }
   button[type="submit"] {
+    flex-shrink: 0;
     background: #2563eb; color: #fff; border: none; border-radius: 8px;
-    padding: 0 18px; font-size: 14px; font-weight: 500; cursor: pointer;
+    padding: 0 14px; font-size: 14px; font-weight: 500; cursor: pointer;
   }
   button[type="submit"]:hover { background: #1d4ed8; }
   .options {
-    display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 10px 18px; background: #1e293b;
+    flex-shrink: 0;
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 8px 12px; background: #1e293b;
   }
   .opt-btn {
     background: #334155; color: #e2e8f0; border: 1px solid #475569; border-radius: 16px;
